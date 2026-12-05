@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_month.html" import month_grid with context %}
+{% block title %}My calendar - Datebook{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>{{ current_user.username }}'s calendar</h1>
+    <a class="pill" href="{{ url_for('new_event') }}">+ New event</a>
+  </div>
+  {{ month_grid(grid, headers, label, prev, next, 'my_calendar') }}
+  <p class="legend">
+    <span class="chip private">Private</span> only you can see these. Click a day number to add an event, or an event to edit it.
+    <span class="chip public">Public</span> events come from the administrator.
+  </p>
+{% endblock %}

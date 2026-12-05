@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Session - Datebook{% endblock %}
+{% block content %}
+  <h1>Your session</h1>
+  <p>All of this is stored on the server. Your browser only holds a random token in an HttpOnly cookie.</p>
+  <table class="facts">
+    <tr><th>Account</th><td>{{ current_user.username }} ({{ current_user.role }})</td></tr>
+    <tr><th>Session</th><td>{{ sess.id_hash[:8] }} (start of the SHA-256 of your token)</td></tr>
+    <tr><th>Started</th><td>{{ sess.created_at | ts }}</td></tr>
+    <tr><th>Last request</th><td>{{ sess.last_seen | ts }}</td></tr>
+    <tr><th>Idle limit</th><td>{{ idle // 60 }} minutes: ends at {{ (sess.last_seen + idle) | ts }} if you do nothing</td></tr>
+    <tr><th>Hard limit</th><td>{{ absolute // 3600 }} hours: ends at {{ (sess.created_at + absolute) | ts }} no matter what</td></tr>
+    <tr><th>Display settings</th><td>week starts {{ 'Monday' if sess.week_start == 'mon' else 'Sunday' }}, {{ sess.clock }}-hour clock</td></tr>
+  </table>
+{% endblock %}

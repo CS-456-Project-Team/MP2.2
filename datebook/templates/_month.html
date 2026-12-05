@@ -1,0 +1,33 @@
+{% macro month_grid(grid, headers, label, prev, next, endpoint) %}
+<div class="month-nav">
+  <a href="{{ url_for(endpoint, month=prev) }}" aria-label="Previous month">&larr; {{ prev }}</a>
+  <h2>{{ label }}</h2>
+  <a href="{{ url_for(endpoint, month=next) }}" aria-label="Next month">{{ next }} &rarr;</a>
+</div>
+<table class="month">
+  <thead><tr>{% for h in headers %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for week in grid %}
+    <tr>
+    {% for cell in week %}
+      <td class="{{ 'outside' if not cell.in_month }} {{ 'today' if cell.today }}">
+        <div class="daynum">
+          {% if current_user %}
+            <a href="{{ url_for('new_event', day=cell.date.isoformat()) }}" title="Add an event on {{ cell.date.isoformat() }}">{{ cell.date.day }}</a>
+          {% else %}{{ cell.date.day }}{% endif %}
+        </div>
+        {% for e in cell.events %}
+          {% if e.kind == 'public' %}
+            <span class="chip public" title="Public: {{ e.title }}">{{ e.title }}</span>
+          {% else %}
+            <a class="chip private" href="{{ url_for('edit_event', event_id=e.id) }}" title="{{ e.title }}">
+              {% if e.start_time %}<span class="time">{{ e.start_time | clock }}</span>{% endif %}{{ e.title }}</a>
+          {% endif %}
+        {% endfor %}
+      </td>
+    {% endfor %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}

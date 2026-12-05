@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Admin - Datebook{% endblock %}
+{% block content %}
+  <h1>Administration</h1>
+
+  <h2>Accounts</h2>
+  <table class="facts">
+    <tr><th>ID</th><th>User</th><th>Role</th><th>Status</th><th>Events</th><th>Live sessions</th><th>Actions</th></tr>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.role }}</td>
+        <td>{{ 'disabled' if u.disabled else 'active' }}</td>
+        <td>{{ u.event_count }}</td>
+        <td>{{ u.session_count }}</td>
+        <td>
+          {% if u.id != current_user.id %}
+            <form method="post" action="{{ url_for('admin_toggle_user', user_id=u.id) }}" class="inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="{{ '' if u.disabled else 'warn' }}">{{ 'Enable' if u.disabled else 'Disable' }}</button>
+            </form>
+            <form method="post" action="{{ url_for('admin_revoke_sessions', user_id=u.id) }}" class="inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="ghost">Sign out everywhere</button>
+            </form>
+          {% else %}(you){% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <h2>Public calendar</h2>
+  <p>Public events appear on everyone's calendar, including the anonymous home page.</p>
+  <form method="post" action="{{ url_for('admin_add_public_event') }}" class="panel row">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Title <input name="title" maxlength="100" required></label>
+    <label>Date <input type="date" name="day" value="{{ today }}" required></label>
+    <button type="submit">Publish</button>
+  </form>
+  <table class="facts">
+    <tr><th>Date</th><th>Title</th><th></th></tr>
+    {% for p in public %}
+      <tr>
+        <td>{{ p.day }}</td>
+        <td>{{ p.title }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin_delete_public_event', public_id=p.id) }}" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="warn">Remove</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="3">No public events.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

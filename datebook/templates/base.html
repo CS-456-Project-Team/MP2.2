@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Datebook{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}">Datebook</a>
+  <nav>
+    {% if current_user %}
+      <a href="{{ url_for('my_calendar') }}">My calendar</a>
+      <a href="{{ url_for('new_event') }}">New event</a>
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('admin_panel') }}">Admin</a>{% endif %}
+      <a href="{{ url_for('session_info') }}">Session</a>
+      <form method="post" action="{{ url_for('logout') }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="link">Sign out {{ current_user.username }}</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('home') }}">Public calendar</a>
+      <a class="pill" href="{{ url_for('login') }}">Sign in</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% set msg = consume_flash() %}
+  {% if msg %}<p class="notice">{{ msg }}</p>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <form method="post" action="{{ url_for('save_preferences') }}" class="prefs">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ request.full_path if request.query_string else request.path }}">
+    <label>Week starts on
+      <select name="week_start">
+        <option value="sun" {{ 'selected' if pref('week_start') == 'sun' }}>Sunday</option>
+        <option value="mon" {{ 'selected' if pref('week_start') == 'mon' }}>Monday</option>
+      </select>
+    </label>
+    <label>Clock
+      <select name="clock">
+        <option value="12" {{ 'selected' if pref('clock') == '12' }}>12-hour</option>
+        <option value="24" {{ 'selected' if pref('clock') == '24' }}>24-hour</option>
+      </select>
+    </label>
+    <button type="submit" class="ghost">Save display settings</button>
+  </form>
+  <p class="whoami">
+    Viewing as <strong>{{ current_user.username ~ ' (' ~ current_user.role ~ ')' if current_user else 'anonymous visitor' }}</strong>,
+    server session {{ session_fingerprint() }}
+  </p>
+</footer>
+</body>
+</html>

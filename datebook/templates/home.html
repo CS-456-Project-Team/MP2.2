@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_month.html" import month_grid with context %}
+{% block content %}
+  {% if logged_out %}<p class="notice">You signed out. Your old session ID no longer works.</p>{% endif %}
+  <section class="intro">
+    <h1>Public calendar</h1>
+    <p>Anyone can see the public events below. Sign in to keep a private calendar that only you can see.
+       Your display settings at the bottom of the page are kept in a server-side session even before you sign in,
+       and they carry over when you do (the session ID itself is replaced).</p>
+  </section>
+  {{ month_grid(grid, headers, label, prev, next, 'home') }}
+  <p class="legend"><span class="chip public">Public</span> events are published by administrators.</p>
+{% endblock %}
