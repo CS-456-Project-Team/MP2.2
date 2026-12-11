@@ -1,0 +1,25 @@
+(.venv) ...\MP2.2\audit> $env:DATEBOOK_BASE_URL = "https://127.0.0.1:8000"                            
+>> $env:DATEBOOK_USERNAME = "user1"             
+>> $env:DATEBOOK_PASSWORD = "Passw0rd!user1"    
+>> python ab04_test_cookie_secure.py
+PASS: session cookie has Secure
+PASS: session cookie has HttpOnly
+PASS: session cookie has SameSite=Strict
+
+(.venv) PS ...\MP2.2\audit> $env:DATEBOOK_BASE_URL = "https://127.0.0.1:8000"
+>> $env:DATEBOOK_USERNAME = "user2"             
+>> $env:DATEBOOK_PASSWORD = "Passw0rd!user2"    
+>> python ab04_test_cookie_secure.py
+PASS: session cookie has Secure
+PASS: session cookie has HttpOnly
+PASS: session cookie has SameSite=Strict
+
+(.venv) PS ...\MP2.2\audit> $env:DATEBOOK_BASE_URL = "https://127.0.0.1:8000"
+>> $env:DATEBOOK_USERNAME = "admin"
+>> $env:DATEBOOK_PASSWORD = "Passw0rd!admin"
+>> python ab04_test_cookie_secure.py
+PASS: session cookie has Secure
+PASS: session cookie has HttpOnly
+PASS: session cookie has SameSite=Strict
+
+Findings: Program proprly sends session cookies with SECURE flag when loggging in over HTTPS

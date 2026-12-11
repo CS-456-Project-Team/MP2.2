@@ -25,6 +25,7 @@ Four of the five requirements passed, with 78 out of 80 individual checks passin
 | AB-01 | Malformed CSRF tokens caused an internal server error. | Implementation flaw |
 | AB-02 | Anonymous session creation lacks explicit resource limits in the reviewed code. | Potential design gap |
 | AB-03 | Static file requests refresh the session inactivity timer. | Specification gap |
+| AB-04 | Passed all tests for secure cookies |  | 
 
 The tests identified weaknesses in input validation and session management. However, no authentication bypass, unauthorized data modification, or denial of service was demonstrated.
 
